@@ -118,7 +118,8 @@ function App() {
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
 
     if (isMobile) {
-      const sumRows = [13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25]
+      // Horizontal summation
+      const sumRows = [13, 14, 15, 16, 17, 18, 21, 22, 23]
       const colStart = 3  // C
       const colEnd = 33   // AG
       const totalCol = 34 // AH
@@ -130,6 +131,19 @@ function App() {
         }
         sheet.getCell(row, totalCol).value = sum
       })
+      // Vertical summation
+      let totalService = 0
+      for (let i = 13; i < 19; i+1) {
+        totalService += sheet.getCell(i, 34).value || 0
+      }
+      sheet.getCell(19, 34).value = totalService
+
+      let totalNonService = 0
+      for (let i = 21; i < 24; i+1) {
+        totalNonService += sheet.getCell(i, 34).value || 0
+      }
+      sheet.getCell(24, 34).value = totalNonService
+      sheet.getCell(25, 34).value = totalService + totalNonService
     }
 
     localStorage.setItem('userData', JSON.stringify({
