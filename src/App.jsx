@@ -133,13 +133,13 @@ function App() {
       })
       // Vertical summation
       let totalService = 0
-      for (let i = 13; i < 19; i+1) {
+      for (let i = 13; i < 19; i++) {
         totalService += sheet.getCell(i, 34).value || 0
       }
       sheet.getCell(19, 34).value = totalService
 
       let totalNonService = 0
-      for (let i = 21; i < 24; i+1) {
+      for (let i = 21; i < 24; i++) {
         totalNonService += sheet.getCell(i, 34).value || 0
       }
       sheet.getCell(24, 34).value = totalNonService
