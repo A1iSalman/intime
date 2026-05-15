@@ -55,7 +55,7 @@ function App() {
     sheet.getCell('AB7').value = targetYear
 
     // Holidays
-    const holidays = await fetch(`${base}holidays.txt`)
+    const holidays = await fetch(`${base}holidays.txt?t=${Date.now()}`)
       .then(res => res.text())
       .then(text => text.split('\n')
         .map(line => line.split('#')[0].trim())
