@@ -115,6 +115,23 @@ function App() {
       }
   }
 
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+
+    if (isMobile) {
+      const sumRows = [13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25]
+      const colStart = 3  // C
+      const colEnd = 33   // AG
+      const totalCol = 34 // AH
+
+      sumRows.forEach(row => {
+        let sum = 0
+        for (let col = colStart; col <= colEnd; col++) {
+          sum += sheet.getCell(row, col).value || 0
+        }
+        sheet.getCell(row, totalCol).value = sum
+      })
+    }
+
     localStorage.setItem('userData', JSON.stringify({
       name: userName,
       position: userPosition,
