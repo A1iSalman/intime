@@ -40,6 +40,7 @@ function App() {
     const buffer = await response.arrayBuffer()
     const workbook = new ExcelJS.Workbook()
     await workbook.xlsx.load(buffer)
+    workbook.calcProperties.fullCalcOnLoad = true
     const sheet = workbook.worksheets[0]
 
     const targetMonth = forCurrentMonth ? month : prevMonth

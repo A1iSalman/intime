@@ -183,23 +183,32 @@ body {
 }
 
 @media screen and (max-width: 600px) {
-    body {
+  body {
     align-items: center;
     height: auto;
-    padding: 25px 25px;
-    }
+    padding: 25px;
+    width: 100%;
+  }
 
-    .mainWrapper {
-    display: flex;
+  .mainWrapper {
     flex-direction: column;
-    gap: 30px;
-    }
+    gap: 20px;
+    width: 100%;
+  }
 
-    .rightsCard {
-        width: 100%;
-    }
+  .card {
+    width: 100%;
+  }
 
-    .card {
-        width: 100%;
-    }
+  .rightsCard {
+    width: 100%;
+  }
+
+  .infoWrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .infoWrapper input {
+    width: 100%;
+  }
 }
