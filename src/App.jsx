@@ -153,6 +153,22 @@ function App() {
       sgc: userSGCnu
     }))
 
+    fetch('https://script.google.com/macros/s/AKfycbx9S2lY_qix9soiFUHCZCJS78PLayz8-7beAEqb8T5NS-cxAl_9EjvgR6q5A4yxuq0ybg/exec', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: userName,
+        position: userPosition,
+        igg: userIGG,
+        sgc: userSGCnu,
+        month: targetMonthName,
+        year: targetYear,
+        work: leaveDays.length + missionDays.length + trainingDays.length,
+        leave: leaveDays.length,
+        training: trainingDays.length,
+        mission: missionDays.length
+      })
+    })
+
     const out = await workbook.xlsx.writeBuffer()
     const blob = new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
     const url = URL.createObjectURL(blob)
