@@ -22,6 +22,7 @@ function App() {
 
   // Input state
   const [leaveInput, setLeaveInput] = useState("")
+  const [sickLeaveInput, setSickLeaveInput] = useState("")
   const [missionInput, setMissionInput] = useState("")
   const [trainingInput, setTrainingInput] = useState("")
 
@@ -71,6 +72,7 @@ function App() {
       .filter(n => !isNaN(n))
 
     const leaveDays = parseInput(leaveInput)
+    const sickLeaveDays = parseInput(sickLeaveInput)
     const missionDays = parseInput(missionInput)
     const trainingDays = parseInput(trainingInput)
 
@@ -100,6 +102,10 @@ function App() {
       } else if (leaveDays.includes(dayNum)) {
         sheet.getCell(22, col).value = 1
         sheet.getCell(26, col).value = 'N'
+
+      } else if (sickLeaveDays.includes(dayNum)) {
+        sheet.getCell(22, col).value = 1
+        sheet.getCell(26, col).value = 'S'
 
       } else if (missionDays.includes(dayNum)) {
         sheet.getCell(17, col).value = 1
@@ -162,8 +168,9 @@ function App() {
         sgc: userSGCnu,
         month: targetMonthName,
         year: targetYear,
-        work: leaveDays.length + missionDays.length + trainingDays.length,
+        work: sheet.getCell(19, 34).value,
         leave: leaveDays.length,
+        sickLeave: sickLeaveDays.length,
         training: trainingDays.length,
         mission: missionDays.length
       })
@@ -230,6 +237,10 @@ function App() {
               <div>
                 <p>Leave</p>
                 <input type="text" spellCheck="false" onChange={(e) => {setLeaveInput(e.target.value)}}/>
+              </div>
+              <div>
+                <p>Sick Leave</p>
+                <input type="text" spellCheck="false" onChange={(e) => {setSickLeaveInput(e.target.value)}}/>
               </div>
               <div>
                 <p>Mission</p>
