@@ -29,6 +29,7 @@ function App() {
   // Load saved user info
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem('userData') || '{}')
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (saved.name) setName(saved.name)
     if (saved.position) setPosition(saved.position)
     if (saved.igg) setIGG(saved.igg)
