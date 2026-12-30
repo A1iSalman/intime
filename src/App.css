@@ -28,7 +28,8 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
+    padding: 30px;
     justify-content: center;
 }
 
@@ -121,6 +122,7 @@ body {
 }
 
 .generateButton {
+    width: 100%;
     margin-top: 10px;
     outline: none;
     border: none;
@@ -135,6 +137,151 @@ body {
 
 .generateButton:hover {
     background-color: #6499fc;
+}
+
+.generateButton:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.formMessage {
+    font-size: 13px;
+    line-height: 18px;
+    /* wrap long messages instead of stretching the card */
+    width: 0;
+    min-width: 100%;
+}
+
+.formMessage:not(:empty) {
+    margin-top: 10px;
+}
+
+.formMessage.error {
+    color: #c53030;
+}
+
+.formMessage.success {
+    color: #1d7a4f;
+}
+
+/* Attendance calendar */
+.attendance {
+    --leave: #2f6fe8;
+    --sick: #cf4436;
+    --mission: #7c4fd6;
+    --training: #15803d;
+}
+
+.typePicker {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.typeButton {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 36px;
+    padding: 8px 12px;
+    border: none;
+    border-left: 4px solid var(--type);
+    border-radius: 5px;
+    background-color: #f1f4f8;
+    color: #262626;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.typeButton.leave, .day.leave { --type: var(--leave); }
+.typeButton.sick, .day.sick { --type: var(--sick); }
+.typeButton.mission, .day.mission { --type: var(--mission); }
+.typeButton.training, .day.training { --type: var(--training); }
+
+.typeButton.activeType {
+    background-color: var(--type);
+    color: #ffffff;
+}
+
+.typeCount {
+    font-weight: 700;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-top: 15px;
+    /* a sideways swipe selects days, an up/down swipe still scrolls the page */
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.weekday {
+    padding-bottom: 4px;
+    text-align: center;
+    font-size: 12px;
+    color: #6b6b6b;
+}
+
+.day {
+    position: relative;
+    height: 38px;
+    border: none;
+    border-radius: 5px;
+    background-color: #f1f4f8;
+    color: #262626;
+    font-size: 14px;
+    cursor: pointer;
+    touch-action: pan-y;
+}
+
+.day small {
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.day.leave, .day.sick, .day.mission, .day.training {
+    background-color: var(--type);
+    color: #ffffff;
+}
+
+.day.dayOff {
+    background-color: transparent;
+    color: #767676;
+}
+
+.day.locked {
+    cursor: default;
+}
+
+.typeButton:focus-visible, .day:focus-visible, .generateButton:focus-visible, .calendarFooter button:focus-visible {
+    outline: 2px solid #262626;
+    outline-offset: 2px;
+}
+
+.calendarFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 24px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #6b6b6b;
+}
+
+.calendarFooter button {
+    border: none;
+    background: none;
+    padding: 4px 0;
+    font-size: 13px;
+    color: #2f6fe8;
+    cursor: pointer;
 }
 
 .rightsCard {
@@ -180,6 +327,43 @@ body {
     color: #3f81fb;
     line-height: 22px;
     margin-left: 5px;
+}
+
+/* Wide screens: put the calendar next to the form, so it all fits without scrolling */
+@media screen and (min-width: 1250px) {
+  .rightsCard {
+    width: 280px;
+  }
+
+  .card {
+    grid-template-columns: auto 360px;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 20px;
+  }
+
+  .attendance {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+/* Tablets */
+@media screen and (max-width: 960px) {
+  .mainWrapper {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .rightsCard {
+    width: 100%;
+  }
+
+  .infoWrapper input {
+    width: 100%;
+  }
 }
 
 @media screen and (max-width: 600px) {
